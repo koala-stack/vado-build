@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2017 Specialized Turbo Vado 5.0 — Visual Cargo & Light Configurator</title>
+  <style>
+    /* =========================================================================
+       100% SELF-CONTAINED DESIGN SYSTEM (NO EXTERNAL CDNs OR FONTS)
+       ========================================================================= */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-muted: #f8fafc;
+      --bg-dark: #0f172a;
+      --bg-dark-elevated: #1e293b;
+      --border-light: #e2e8f0;
+      --border-mid: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --amber: #f59e0b;
+      --amber-hover: #fbbf24;
+      --amber-dark: #92400e;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --emerald: #10b981;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --sky: #0284c7;
+      --sky-bg: #f0f9ff;
+      --sky-border: #bae6fd;
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --violet: #7c3aed;
+      --violet-bg: #f5f3ff;
+      --violet-border: #ddd6fe;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.18);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Full text selectability across cards and notes */
+    .selectable,
+    .selectable * {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* =========================================================================
+       STICKY TOP SUM TOTAL HUD BAR
+       ========================================================================= */
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      border-bottom: 1px solid #334155;
+      box-shadow: var(--shadow-lg);
+      padding: 10px 14px;
+    }
+
+    .hud-inner {
+      max-width: 1560px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-title-block {
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+
+    .hud-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .badge-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .hud-spec-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .hud-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-dark-elevated);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 6px 10px;
+      flex: 1 1 auto;
+    }
+
+    @media (min-width: 900px) {
+      .hud-controls {
+        flex: 0 0 auto;
+      }
+      .hud-title {
+        font-size: 17px;
+      }
+    }
+
+    .hud-total-box {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      padding-right: 10px;
+      border-right: 1px solid #334155;
+    }
+
+    .hud-total-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fcd34d;
+    }
+
+    .hud-total-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+
+    .hud-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .hud-pill.weight {
+      color: #7dd3fc;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-copy-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--amber);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-copy-all:hover {
+      background: var(--amber-hover);
+    }
+
+    .btn-copy-all:active {
+      transform: scale(0.98);
+    }
+
+    .btn-restore {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-restore:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       MAIN RESPONSIVE TWO-COLUMN WORKSPACE
+       ========================================================================= */
+    .workspace {
+      max-width: 1560px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 1040px) {
+      .workspace {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 22px;
+      }
+      .stage-column {
+        width: 60%;
+        position: sticky;
+        top: 76px;
+      }
+      .checklist-column {
+        width: 40%;
+      }
+    }
+
+    /* =========================================================================
+       LEFT COLUMN: ARCHITECTURAL SVG BIKE SCHEMATIC STAGE
+       ========================================================================= */
+    .card-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-muted);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .stage-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .zoom-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .zoom-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .zoom-btn:hover {
+      border-color: #94a3b8;
+      color: var(--text-main);
+    }
+
+    .zoom-btn.active {
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-color: var(--bg-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .svg-viewport {
+      width: 100%;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f8fafc 75%, #f1f5f9 100%);
+      padding: 8px;
+    }
+
+    #bike-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      border-radius: 12px;
+    }
+
+    .accessory-layer {
+      transition: opacity 0.2s ease;
+    }
+
+    .accessory-hidden {
+      display: none;
+    }
+
+    /* Weight Balance Bar */
+    .balance-panel {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+
+    .balance-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .balance-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .balance-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .balance-seg-front {
+      background: #f59e0b;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .balance-seg-mid {
+      background: #0284c7;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .balance-seg-rear {
+      background: #10b981;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    /* Fitment Advisories below SVG */
+    .advisory-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .advisory-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .advisory-box {
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .advisory-box.amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #78350f;
+    }
+
+    .advisory-box.emerald {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: #064e3b;
+    }
+
+    .advisory-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================================
+       RIGHT COLUMN: ADD ITEM BY URL + CATEGORIZED PRODUCT CHECKLIST
+       ========================================================================= */
+    .add-url-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .add-url-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .add-url-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .add-url-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--violet-bg);
+      color: var(--violet);
+      border: 1px solid var(--violet-border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .form-row-split {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr 1fr;
+        gap: 8px;
+      }
+    }
+
+    .form-row-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .form-row-split {
+        grid-template-columns: 1.3fr 0.7fr 1fr;
+      }
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background: var(--bg-muted);
+      border: 1px solid var(--border-mid);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .input-field:focus {
+      background: #ffffff;
+      border-color: var(--amber);
+    }
+
+    .btn-add-item {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-add-item:hover {
+      background: #1e293b;
+    }
+
+    /* Group Accordions */
+    .group-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .group-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--bg-muted);
+      border: none;
+      border-bottom: 1px solid var(--border-light);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .group-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .group-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .group-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .group-body.collapsed {
+      display: none;
+    }
+
+    /* Product Cards */
+    .item-card {
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .item-card.checked {
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .item-card.unchecked {
+      background: #f8fafc;
+      opacity: 0.85;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .check-btn {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      margin-top: 1px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .check-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0f172a;
+    }
+
+    .item-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .item-price {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .item-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .pill-omm {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .pill-rei {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .pill-amazon {
+      background: #ffedd5;
+      color: #9a3412;
+      border-color: #fed7aa;
+    }
+
+    .pill-thule {
+      background: #e0f2fe;
+      color: #075985;
+      border-color: #bae6fd;
+    }
+
+    .pill-knog {
+      background: #f1f5f9;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+
+    .pill-custom {
+      background: var(--violet-bg);
+      color: var(--violet);
+      border-color: var(--violet-border);
+    }
+
+    .pill-weight {
+      font-family: var(--font-mono);
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .pill-why {
+      background: var(--amber-bg);
+      color: var(--amber-dark);
+      border-color: var(--amber-border);
+    }
+
+    .item-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 7px;
+      line-height: 1.45;
+    }
+
+    .item-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid var(--border-mid);
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-mini.danger:hover {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .link-retailer {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #b45309;
+      text-decoration: underline;
+      text-decoration-color: #fbbf24;
+      text-underline-offset: 3px;
+    }
+
+    .link-retailer:hover {
+      color: #78350f;
+    }
+
+    /* Toast Notification */
+    #toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #334155;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    #toast-banner.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. PINNED STICKY SUM TOTAL HUD BAR
+       ======================================================================= -->
+  <header class="hud-header">
+    <div class="hud-inner">
+      <div class="hud-title-block">
+        <div class="hud-badges">
+          <span class="badge-verified"><span class="badge-dot"></span>AXLE &amp; FRAME FIT VERIFIED</span>
+          <span class="hud-spec-text selectable">100×12mm · 121mm · M12×1.5 (SET705.R) · 5.5" Thule Gap</span>
+        </div>
+        <div class="hud-title">2017 Specialized Turbo Vado 5.0 — Visual Cargo &amp; Light Planner</div>
+      </div>
+
+      <div class="hud-controls">
+        <div class="hud-total-box">
+          <span class="hud-total-label">Sum Total</span>
+          <span id="hud-total-cost" class="hud-total-value selectable">$0.00</span>
+        </div>
+
+        <div class="hud-pills">
+          <span id="hud-item-count" class="hud-pill">0 Items</span>
+          <span id="hud-total-weight" class="hud-pill weight">0.0 lbs</span>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" class="btn-copy-all" onclick="copyShoppingList()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="hud-copy-label">Copy List</span>
+          </button>
+
+          <button type="button" class="btn-restore" onclick="restoreDefaults()" title="Restore all default items">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN WORKSPACE: LEFT SVG STAGE + RIGHT INTERACTIVE CHECKLIST
+       ======================================================================= -->
+  <main class="workspace">
+
+    <!-- LEFT COLUMN: ARCHITECTURAL SVG BIKE SCHEMATIC -->
+    <section class="stage-column">
+      <div class="card-panel">
+        <div class="stage-toolbar">
+          <span class="stage-label">Interactive Build Schematic</span>
+          <div class="zoom-tabs">
+            <button type="button" class="zoom-btn active" data-view="full" onclick="setZoomView('full', this)">Full Bike</button>
+            <button type="button" class="zoom-btn" data-view="front" onclick="setZoomView('front', this)">Front Rack &amp; Fork</button>
+            <button type="button" class="zoom-btn" data-view="frame" onclick="setZoomView('frame', this)">Frame &amp; Thule Gap</button>
+            <button type="button" class="zoom-btn" data-view="rear" onclick="setZoomView('rear', this)">Rear Seat &amp; Lights</button>
+          </div>
+        </div>
+
+        <div class="svg-viewport">
+          <svg id="bike-svg" viewBox="0 0 1120 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2017 Specialized Turbo Vado 5.0 Interactive Build Diagram">
+            <defs>
+              <!-- Headlight beam gradient -->
+              <linearGradient id="frontBeamGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#fde047" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#fde047" stop-opacity="0.0" />
+              </linearGradient>
+              <!-- Rear taillight glow gradient -->
+              <linearGradient id="rearBeamGrad" x1="100%" y1="50%" x2="0%" y2="50%">
+                <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.0" />
+              </linearGradient>
+              <!-- Subtle blueprint grid -->
+              <pattern id="bpGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="0.7" />
+              </pattern>
+            </defs>
+
+            <!-- Background Blueprint Grid & Ground Line -->
+            <rect x="0" y="0" width="1120" height="620" fill="url(#bpGrid)" />
+            <line x1="40" y1="556" x2="1080" y2="556" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="56" y="576" fill="#64748b" font-family="monospace" font-size="11" font-weight="700">2017 SPECIALIZED TURBO VADO 5.0 (700c × 45mm · BROSE MID-DRIVE · KSA 40mm STAND)</text>
+
+            <!-- ===============================================================
+                 BASE BIKE: WHEELS, FENDERS, FRAME, MOTOR, KICKSTAND & THULE SEAT
+                 =============================================================== -->
+            <g id="base-bike-layer">
+              <!-- Rear 700c Wheel (Center: 265, 430 | Outer R: 126) -->
+              <circle cx="265" cy="430" r="122" fill="none" stroke="#1e293b" stroke-width="14" />
+              <circle cx="265" cy="430" r="112" fill="none" stroke="#475569" stroke-width="4" />
+              <!-- Rear Spokes -->
+              <g stroke="#94a3b8" stroke-width="1.2">
+                <line x1="265" y1="318" x2="265" y2="542" />
+                <line x1="153" y1="430" x2="377" y2="430" />
+                <line x1="186" y1="351" x2="344" y2="509" />
+                <line x1="186" y1="509" x2="344" y2="351" />
+              </g>
+              <!-- Rear Disc Rotor & Hub -->
+              <circle cx="265" cy="430" r="34" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4 3" />
+              <circle cx="265" cy="430" r="12" fill="#334155" />
+
+              <!-- Front 700c Wheel (Center: 845, 430 | Outer R: 126) -->
+              <circle cx="845" cy="430" r="122" fill="none" stroke="#1e293b" stroke-width="14" />
+              <circle cx="845" cy="430" r="112" fill="none" stroke="#475569" stroke-width="4" />
+              <!-- Front Spokes -->
+              <g stroke="#94a3b8" stroke-width="1.2">
+                <line x1="845" y1="318" x2="845" y2="542" />
+                <line x1="733" y1="430" x2="957" y2="430" />
+                <line x1="766" y1="351" x2="924" y2="509" />
+                <line x1="766" y1="509" x2="924" y2="351" />
+              </g>
+              <!-- Front Disc Rotor & Hub -->
+              <circle cx="845" cy="430" r="34" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4 3" />
+              <circle cx="845" cy="430" r="12" fill="#334155" />
+
+              <!-- Rear Fender -->
+              <path d="M 140 456 A 132 132 0 0 1 384 374" fill="none" stroke="#334155" stroke-width="7" stroke-linecap="round" />
+              <line x1="265" y1="430" x2="152" y2="472" stroke="#64748b" stroke-width="2" />
+
+              <!-- Front Fender -->
+              <path d="M 718 395 A 132 132 0 0 1 936 334" fill="none" stroke="#334155" stroke-width="7" stroke-linecap="round" />
+              <line x1="845" y1="430" x2="726" y2="412" stroke="#64748b" stroke-width="2" />
+
+              <!-- KSA 40mm Rear Dropout Kickstand (Verified from underside photo) -->
+              <line x1="252" y1="440" x2="202" y2="554" stroke="#1e293b" stroke-width="8" stroke-linecap="round" />
+              <rect x="192" y="548" width="20" height="8" rx="3" fill="#0f172a" />
+              <text x="148" y="544" fill="#475569" font-family="monospace" font-size="9.5" font-weight="700">KSA 40mm STAND</text>
+
+              <!-- Rear Triangle (Chainstays & Seatstays) -->
+              <line x1="265" y1="430" x2="475" y2="438" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+              <line x1="265" y1="430" x2="442" y2="255" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+
+              <!-- Seat Tube (12" Seat Stem) -->
+              <line x1="475" y1="438" x2="430" y2="215" stroke="#334155" stroke-width="16" stroke-linecap="round" />
+
+              <!-- Top Tube (17.5" Sloping Alloy Tube) -->
+              <line x1="436" y1="242" x2="730" y2="206" stroke="#334155" stroke-width="18" stroke-linecap="round" />
+
+              <!-- Oversized Integrated Battery Downtube (22") -->
+              <line x1="475" y1="432" x2="732" y2="232" stroke="#1e293b" stroke-width="34" stroke-linecap="round" />
+              <line x1="515" y1="400" x2="700" y2="256" stroke="#475569" stroke-width="3" stroke-dasharray="8 6" />
+              <text x="580" y="346" transform="rotate(-38 580 346)" fill="#94a3b8" font-family="monospace" font-size="10" font-weight="700">SPECIALIZED BATTERY</text>
+
+              <!-- Head Tube -->
+              <line x1="726" y1="186" x2="744" y2="256" stroke="#334155" stroke-width="22" stroke-linecap="round" />
+
+              <!-- Rigid Disc Fork with Mid-Fork Eyelets -->
+              <line x1="744" y1="256" x2="845" y2="430" stroke="#334155" stroke-width="15" stroke-linecap="round" />
+              <!-- Mid-fork eyelet boss -->
+              <circle cx="795" cy="343" r="5" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" />
+
+              <!-- Brose Mid-Drive Motor & Crankset -->
+              <rect x="438" y="405" width="76" height="52" rx="22" fill="#0f172a" stroke="#475569" stroke-width="2" />
+              <circle cx="476" cy="434" r="22" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+              <line x1="476" y1="434" x2="508" y2="482" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+              <rect x="496" y="478" width="24" height="8" rx="3" fill="#334155" />
+
+              <!-- Seatpost & Saddle -->
+              <line x1="430" y1="215" x2="416" y2="152" stroke="#64748b" stroke-width="10" stroke-linecap="round" />
+              <path d="M 380 150 Q 418 140 456 152 Q 442 162 384 158 Z" fill="#0f172a" />
+
+              <!-- Stem & Handlebar -->
+              <line x1="726" y1="186" x2="718" y2="152" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+              <line x1="718" y1="152" x2="752" y2="148" stroke="#1e293b" stroke-width="10" stroke-linecap="round" />
+              <circle cx="752" cy="148" r="8" fill="#0f172a" />
+
+              <!-- Thule Yepp 2 Maxi Frame-Mounted Bracket (4.5"W x 3.5"D x 5"H with 5.5" clearance below) -->
+              <rect x="432" y="274" width="38" height="54" rx="6" fill="#0284c7" stroke="#0f172a" stroke-width="2" />
+              <text x="366" y="305" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">THULE BRACKET</text>
+              <!-- Dual Steel Support Bars to Child Seat -->
+              <path d="M 432 292 C 370 292, 330 278, 285 256" fill="none" stroke="#64748b" stroke-width="6" />
+              <path d="M 432 308 C 370 308, 330 292, 285 268" fill="none" stroke="#475569" stroke-width="6" />
+
+              <!-- Thule Yepp 2 Maxi Rear Child Seat -->
+              <path d="M 218 122 C 214 175, 218 242, 232 268 L 328 268 C 344 268, 354 252, 352 232 L 266 226 L 254 122 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.5" />
+              <!-- Seat Cushion & Harness Accent -->
+              <path d="M 232 135 L 244 234 L 322 238" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+              <text x="220" y="108" fill="#0f172a" font-family="monospace" font-size="11" font-weight="800">THULE YEPP 2 MAXI (RUMI)</text>
+
+              <!-- 5.5" Clearance Callout -->
+              <line x1="484" y1="328" x2="484" y2="402" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 2" />
+              <text x="492" y="368" fill="#0369a1" font-family="monospace" font-size="9" font-weight="700">5.5" GAP</text>
+            </g>
+
+            <!-- ===============================================================
+                 TOGGLEABLE ACCESSORY LAYERS
+                 =============================================================== -->
+
+            <!-- ITEM 2: OMM Front Fit Kit SET705.R -->
+            <g id="layer-item-2" class="accessory-layer">
+              <circle cx="845" cy="430" r="16" fill="none" stroke="#f59e0b" stroke-width="3" />
+              <line x1="845" y1="446" x2="845" y2="506" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3 2" />
+              <g transform="translate(760, 506)">
+                <rect x="0" y="0" width="194" height="24" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+                <text x="97" y="15" text-anchor="middle" fill="#92400e" font-family="monospace" font-size="9.5" font-weight="800">SET705.R AXLE (12×121 M12×1.5)</text>
+              </g>
+            </g>
+
+            <!-- ITEM 1: Old Man Mountain Pizza Rack -->
+            <g id="layer-item-1" class="accessory-layer">
+              <!-- Lower struts to axle + upper extenders to mid-fork eyelet -->
+              <line x1="845" y1="430" x2="812" y2="274" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
+              <line x1="845" y1="430" x2="918" y2="274" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
+              <line x1="795" y1="343" x2="812" y2="274" stroke="#334155" stroke-width="4.5" stroke-linecap="round" />
+              <!-- Horizontal Porteur Deck (clears front fender) -->
+              <rect x="786" y="264" width="166" height="12" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+              <g transform="translate(776, 232)">
+                <rect x="0" y="0" width="154" height="22" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+                <text x="77" y="14" text-anchor="middle" fill="#92400e" font-family="monospace" font-size="9.5" font-weight="800">OMM PIZZA RACK (35 LB CAP)</text>
+              </g>
+            </g>
+
+            <!-- ITEM 3: Old Man Mountain OMM Basket -->
+            <g id="layer-item-3" class="accessory-layer">
+              <polygon points="792,264 946,264 958,202 782,202" fill="rgba(245, 158, 11, 0.14)" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round" />
+              <line x1="828" y1="202" x2="832" y2="264" stroke="#475569" stroke-width="2" />
+              <line x1="870" y1="202" x2="870" y2="264" stroke="#475569" stroke-width="2" />
+              <line x1="912" y1="202" x2="908" y2="264" stroke="#475569" stroke-width="2" />
+              <g transform="translate(794, 172)">
+                <rect x="0" y="0" width="144" height="22" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+                <text x="72" y="14" text-anchor="middle" fill="#92400e" font-family="monospace" font-size="9.5" font-weight="800">OMM BOLT-ON BASKET</text>
+              </g>
+            </g>
+
+            <!-- ITEM 4: Old Man Mountain FLiP Cages (Pair) -->
+            <g id="layer-item-4" class="accessory-layer">
+              <!-- Side Cage Plate & 32 oz Bottle / Dry Bag Pod -->
+              <rect x="844" y="294" width="38" height="66" rx="8" fill="#0284c7" stroke="#0f172a" stroke-width="2" />
+              <rect x="852" y="284" width="22" height="10" rx="3" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5" />
+              <g transform="translate(892, 314)">
+                <rect x="0" y="0" width="166" height="24" rx="5" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" />
+                <text x="83" y="15" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="800">FLiP CAGES (OWALA + DRY BAG)</text>
+              </g>
+            </g>
+
+            <!-- ITEM 5: Old Man Mountain Headlight Mount -->
+            <g id="layer-item-5" class="accessory-layer">
+              <path d="M 950 268 L 976 268 L 976 254" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
+              <circle cx="976" cy="254" r="4" fill="#f59e0b" />
+            </g>
+
+            <!-- ITEM 6: ABUS Bordo Granit XPlus 6500K Folding Lock (Downtube Bottle Bosses) -->
+            <g id="layer-item-6" class="accessory-layer">
+              <g transform="translate(558, 304) rotate(-38)">
+                <rect x="0" y="0" width="96" height="26" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="2.2" />
+                <text x="48" y="16" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="9" font-weight="800">ABUS 6500K LOCK</text>
+              </g>
+            </g>
+
+            <!-- ITEM 7: Rhinowalk Under Top Tube Bag -->
+            <g id="layer-item-7" class="accessory-layer">
+              <path d="M 468 242 L 696 214 L 684 246 L 476 266 Z" fill="#1e293b" stroke="#10b981" stroke-width="2.2" stroke-linejoin="round" />
+              <g transform="translate(502, 166)">
+                <rect x="0" y="0" width="184" height="22" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+                <text x="92" y="14" text-anchor="middle" fill="#065f46" font-family="monospace" font-size="9.5" font-weight="800">RHINOWALK TOP TUBE BAG</text>
+              </g>
+            </g>
+
+            <!-- ITEM 8: Thule Delight 2 Rear Bike Light -->
+            <g id="layer-item-8" class="accessory-layer">
+              <polygon points="212,188 86,154 86,222" fill="url(#rearBeamGrad)" />
+              <rect x="206" y="176" width="12" height="24" rx="4" fill="#e11d48" stroke="#ffffff" stroke-width="1.5" />
+              <g transform="translate(58, 134)">
+                <rect x="0" y="0" width="144" height="22" rx="5" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5" />
+                <text x="72" y="14" text-anchor="middle" fill="#9f1239" font-family="monospace" font-size="9.5" font-weight="800">THULE DELIGHT 2 LIGHT</text>
+              </g>
+            </g>
+
+            <!-- ITEM 9: Knog Blinder Rear Bike Lights (x2 on Seatstays) -->
+            <g id="layer-item-9" class="accessory-layer">
+              <polygon points="338,354 226,328 226,380" fill="url(#rearBeamGrad)" />
+              <rect x="334" y="344" width="12" height="20" rx="3" fill="#e11d48" stroke="#ffffff" stroke-width="1.5" />
+              <g transform="translate(154, 386)">
+                <rect x="0" y="0" width="166" height="22" rx="5" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5" />
+                <text x="83" y="14" text-anchor="middle" fill="#9f1239" font-family="monospace" font-size="9.5" font-weight="800">KNOG BLINDER REAR (×2 STAYS)</text>
+              </g>
+            </g>
+
+            <!-- ITEM 10: Knog Blinder 700 Front Headlight -->
+            <g id="layer-item-10" class="accessory-layer accessory-hidden">
+              <polygon points="994,250 1115,196 1115,304" fill="url(#frontBeamGrad)" />
+              <rect x="964" y="240" width="32" height="18" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="2.2" />
+              <circle cx="992" cy="249" r="5" fill="#fef08a" />
+              <g transform="translate(946, 172)">
+                <rect x="0" y="0" width="154" height="22" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+                <text x="77" y="14" text-anchor="middle" fill="#92400e" font-family="monospace" font-size="9.5" font-weight="800">KNOG BLINDER 700 FRONT</text>
+              </g>
+            </g>
+
+            <!-- ITEM 11: Bungee Cargo Net -->
+            <g id="layer-item-11" class="accessory-layer accessory-hidden">
+              <path d="M 782 202 Q 870 184 958 202" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4" />
+              <line x1="815" y1="196" x2="835" y2="218" stroke="#f59e0b" stroke-width="2" />
+              <line x1="870" y1="193" x2="870" y2="218" stroke="#f59e0b" stroke-width="2" />
+              <line x1="925" y1="196" x2="905" y2="218" stroke="#f59e0b" stroke-width="2" />
+            </g>
+
+            <!-- ITEM 12: Voile 20" TPU Cargo Straps -->
+            <g id="layer-item-12" class="accessory-layer accessory-hidden">
+              <line x1="840" y1="314" x2="886" y2="314" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+              <line x1="840" y1="342" x2="886" y2="342" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+            </g>
+
+            <!-- ITEM 13: Mirrycle Bar-End Mirror -->
+            <g id="layer-item-13" class="accessory-layer accessory-hidden">
+              <path d="M 752 148 L 772 134 L 772 114" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+              <ellipse cx="772" cy="106" rx="13" ry="9" fill="#0f172a" stroke="#0284c7" stroke-width="2" />
+              <ellipse cx="771" cy="106" rx="9" ry="6" fill="#bae6fd" />
+              <g transform="translate(792, 95)">
+                <rect x="0" y="0" width="136" height="22" rx="5" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" />
+                <text x="68" y="14" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="800">MIRRYCLE BAR MIRROR</text>
+              </g>
+            </g>
+
+            <!-- Dynamic Custom URL Items Layer -->
+            <g id="custom-items-svg-layer"></g>
+          </svg>
+        </div>
+
+        <!-- Live Weight Distribution Bar -->
+        <div class="balance-panel">
+          <div class="balance-header">
+            <span>Added Gear Weight Distribution</span>
+            <div class="balance-legend">
+              <span><i class="legend-dot" style="background:#f59e0b"></i>Front: <strong id="wt-front">0.0 lbs</strong></span>
+              <span><i class="legend-dot" style="background:#0284c7"></i>Frame: <strong id="wt-mid">0.0 lbs</strong></span>
+              <span><i class="legend-dot" style="background:#10b981"></i>Rear: <strong id="wt-rear">0.0 lbs</strong></span>
+            </div>
+          </div>
+          <div class="balance-track">
+            <div id="bar-front" class="balance-seg-front" style="width: 45%"></div>
+            <div id="bar-mid" class="balance-seg-mid" style="width: 45%"></div>
+            <div id="bar-rear" class="balance-seg-rear" style="width: 10%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fitment & Parking Advisories -->
+      <div class="advisory-grid selectable">
+        <div class="advisory-box amber">
+          <div class="advisory-title">KSA 40mm Kickstand &amp; Wheel Stability</div>
+          Center double-leg stands don't fit behind the Brose motor casing, and your disc fork lacks a center crown bolt hole for a spring damper. Steer the front wheel <strong>left</strong> toward your <strong>KSA 40mm rear stand</strong> when parked—or wrap a <strong>20" Voile Strap</strong> around the front rim &amp; downtube while loading Rumi.
+        </div>
+        <div class="advisory-box emerald">
+          <div class="advisory-title">Verified Frame &amp; Thule Bracket Clearance</div>
+          Keeping the <strong>ABUS 6500K lock</strong> on the 22" downtube bottle bosses and the slim <strong>Rhinowalk Bag</strong> under the 17.5" top tube preserves the full <strong>5.5" clearance gap</strong> below your 5" Thule Yepp 2 Maxi bracket on the 12" seat stem.
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         RIGHT COLUMN: ADD BY URL + CATEGORIZED PRODUCT LIST
+         ======================================================================= -->
+    <section class="checklist-column">
+      <!-- + Add Item by URL Form -->
+      <div class="add-url-card">
+        <div class="add-url-header">
+          <div class="add-url-title">
+            <span>+ Add Custom Item by URL</span>
+          </div>
+          <span class="add-url-badge">AUTO-PLOTS ON BIKE</span>
+        </div>
+        <form class="form-grid" onsubmit="handleAddCustomItem(event)">
+          <input type="url" id="custom-url" class="input-field" placeholder="Paste product URL (Amazon, REI, OMM, Thule, etc.)..." required />
+          <div class="form-row-split">
+            <input type="text" id="custom-name" class="input-field" placeholder="Item name (auto-fills from URL)" />
+            <input type="number" id="custom-price" class="input-field" placeholder="Price ($)" step="0.01" min="0" />
+            <select id="custom-zone" class="input-field" aria-label="Mount location">
+              <option value="front">Mount: Front Rack</option>
+              <option value="center">Mount: Frame / Tube</option>
+              <option value="rear">Mount: Rear Seat / Stays</option>
+              <option value="cockpit">Mount: Handlebar</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-add-item">+ Categorize &amp; Add to Bike Schematic</button>
+        </form>
+      </div>
+
+      <!-- Categorized Accordion Checklist -->
+      <div id="checklist-container"></div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'vado_5_build_configurator_v4_clean';
+
+    // =========================================================================
+    // VERIFIED PRODUCT DATASET (NO INCOMPATIBLE KICKSTAND OR WHEEL STABILIZER)
+    // =========================================================================
+    const DEFAULT_ITEMS = [
+      // Group 1: Front Rack & Basket Core
+      {
+        id: 1,
+        groupId: 'group-1',
+        name: 'Old Man Mountain Pizza Rack',
+        retailer: 'OMM',
+        price: 150.40,
+        weight: 2.1,
+        zone: 'front',
+        checked: true,
+        isCustom: false,
+        url: 'https://oldmanmountain.com/products/pizza-rack',
+        note: 'Mounts to front 100×12mm thru-axle & mid-fork eyelets via included M5 extenders; clears front fender, 35 lb capacity.'
+      },
+      {
+        id: 2,
+        groupId: 'group-1',
+        name: 'Old Man Mountain Front Fit Kit SET705.R',
+        retailer: 'OMM',
+        price: 54.40,
+        weight: 0.4,
+        zone: 'front',
+        checked: true,
+        isCustom: false,
+        url: 'https://oldmanmountain.com/products/front-fit-kits',
+        note: '12×120–125mm M12×1.5 replacement thru-axle with conical spacer for tapered dropouts (verified from your 121mm shaft measurement).'
+      },
+      {
+        id: 3,
+        groupId: 'group-1',
+        name: 'Old Man Mountain OMM Basket',
+        retailer: 'OMM',
+        price: 72.00,
+        weight: 1.5,
+        zone: 'front',
+        checked: true,
+        isCustom: false,
+        url: 'https://oldmanmountain.com/products/omm-basket',
+        note: 'Bolts directly onto the Pizza Rack deck with zero zip ties; 13cm shallow profile fits 137 basket bags & backpacks.'
+      },
+
+      // Group 2: Side Cages, Lock & Frame Bag
+      {
+        id: 4,
+        groupId: 'group-2',
+        name: 'Old Man Mountain FLiP Cages (Pair)',
+        retailer: 'OMM',
+        price: 80.00,
+        weight: 0.6,
+        zone: 'front',
+        checked: true,
+        isCustom: false,
+        url: 'https://oldmanmountain.com/products/flip-cage',
+        note: 'Bolts to Pizza Rack side 3-pack mounts (9.9 lb cap/side): 32 oz Owala FreeSip on one side, 5L dry bag/roll on the other.'
+      },
+      {
+        id: 6,
+        groupId: 'group-2',
+        name: 'ABUS Bordo Granit XPlus 6500K Folding Lock',
+        retailer: 'REI',
+        price: 175.99,
+        weight: 3.5,
+        zone: 'center',
+        checked: true,
+        isCustom: false,
+        url: 'https://www.rei.com/search?q=ABUS+Bordo+Granit+XPlus+6500K',
+        note: 'Bolts to downtube water bottle bosses inside the 22" downtube triangle, keeping 3.5 lbs of hardened steel low & centered.'
+      },
+      {
+        id: 7,
+        groupId: 'group-2',
+        name: 'Rhinowalk Under Top Tube Bike Frame Bag',
+        retailer: 'Amazon',
+        price: 17.59,
+        weight: 0.4,
+        zone: 'center',
+        checked: true,
+        isCustom: false,
+        url: 'https://www.amazon.com/s?k=Rhinowalk+Bike+Frame+Bag+Under+Top+Tube+Bag',
+        note: 'Tucks cleanly along the 17.5" top tube—stays above the ABUS lock and clears the 5.5" Thule bracket gap on the 12" seat stem.'
+      },
+
+      // Group 3: Front & Rear Visibility Lighting
+      {
+        id: 5,
+        groupId: 'group-3',
+        name: 'Old Man Mountain Headlight Mount',
+        retailer: 'OMM',
+        price: 15.00,
+        weight: 0.2,
+        zone: 'front',
+        checked: true,
+        isCustom: false,
+        url: 'https://oldmanmountain.com/products/headlight-mount',
+        note: 'Bolts to the front of the Pizza Rack deck so your headlight clears the OMM Basket and tall cargo without casting shadows.'
+      },
+      {
+        id: 8,
+        groupId: 'group-3',
+        name: 'Thule Delight 2 Rear Bike Light',
+        retailer: 'Thule',
+        price: 47.96,
+        weight: 0.2,
+        zone: 'rear',
+        checked: true,
+        isCustom: false,
+        url: 'https://www.thule.com/en-us/child-bike-seats/child-bike-seat-accessories/thule-delight-_-100301',
+        note: 'Clips straight into the rear reflector slot on the back of the Thule Yepp 2 Maxi seat right at driver eye level.'
+      },
+      {
+        id: 9,
+        groupId: 'group-3',
+        name: 'Knog Blinder Rear Bike Light (x2)',
+        retailer: 'Knog',
+        price: 69.98,
+        weight: 0.2,
+        zone: 'rear',
+        checked: true,
+        isCustom: false,
+        url: 'https://www.knog.com/products/blinder-rear-bike-light',
+        note: 'Pair strapped high on left and right rear seatstays (well above heel, disc rotor, and chain splatter zones).'
+      },
+
+      // Group 4: Recommended Commute & Toddler Essentials
+      {
+        id: 10,
+        groupId: 'group-4',
+        name: 'Knog Blinder 700 Front Bike Headlight',
+        retailer: 'Knog',
+        price: 64.99,
+        weight: 0.3,
+        zone: 'front',
+        checked: false,
+        isCustom: false,
+        whyBadge: 'Mounts on OMM Headlight Mount ahead of basket',
+        url: 'https://www.knog.com/products/blinder-700-front-bike-light',
+        note: 'USB-C rechargeable 700-lumen bar light that clamps onto the OMM Headlight Mount so tall cargo never blocks your beam.'
+      },
+      {
+        id: 11,
+        groupId: 'group-4',
+        name: 'Bungee Cargo Net (13"×13") for OMM Basket',
+        retailer: 'Amazon',
+        price: 15.00,
+        weight: 0.2,
+        zone: 'front',
+        checked: false,
+        isCustom: false,
+        whyBadge: 'Stops groceries/bags bouncing out on LA bumps',
+        url: 'https://www.amazon.com/s?k=bike+basket+bungee+cargo+net+13x13',
+        note: 'Stretches over the open OMM Basket top rail to secure backpacks, grocery bags, or toddler gear over rough pavement.'
+      },
+      {
+        id: 12,
+        groupId: 'group-4',
+        name: 'Voile Straps 20" TPU Cargo Straps (Pair)',
+        retailer: 'REI',
+        price: 16.00,
+        weight: 0.2,
+        zone: 'front',
+        checked: false,
+        isCustom: false,
+        whyBadge: 'Locks 32 oz Owala & doubles as parking wheel strap',
+        url: 'https://www.rei.com/search?q=Voile+Straps+20+inch',
+        note: 'Non-slip TPU straps cinch your 32 oz Owala bottle into the FLiP Cage—and can strap the front rim to the downtube when parked.'
+      },
+      {
+        id: 13,
+        groupId: 'group-4',
+        name: 'Mirrycle MTB Bar-End Mirror',
+        retailer: 'Amazon',
+        price: 20.00,
+        weight: 0.3,
+        zone: 'front',
+        checked: false,
+        isCustom: false,
+        whyBadge: 'Check traffic & Rumi without turning shoulders',
+        url: 'https://www.amazon.com/s?k=Mirrycle+MTB+Bar+End+Mountain+Bicycle+Mirror',
+        note: 'Left bar-end convex mirror lets you monitor cars behind and glance back at Rumi without shifting steering balance.'
+      }
+    ];
+
+    const GROUPS = [
+      { id: 'group-1', title: 'Group 1: Front Rack & Basket Core', open: true },
+      { id: 'group-2', title: 'Group 2: Side Cages, Lock & Frame Bag', open: true },
+      { id: 'group-3', title: 'Group 3: Front & Rear Visibility Lighting', open: true },
+      { id: 'group-4', title: 'Group 4: Missing Essentials to Consider', open: true }
+    ];
+
+    const ZOOM_VIEWS = {
+      full: '0 0 1120 620',
+      front: '650 115 460 440',
+      frame: '360 130 460 360',
+      rear: '50 85 450 460'
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT WITH SAFE STORAGE FALLBACK
+    // =========================================================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+        }
+        return parsed;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+      }
+    }
+
+    let ITEMS = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ITEMS));
+      } catch (e) {
+        // Ignore storage quota / sandbox restrictions
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE CONTROLS & RENDERING
+    // =========================================================================
+    function setZoomView(viewKey, btnEl) {
+      const svg = document.getElementById('bike-svg');
+      if (svg && ZOOM_VIEWS[viewKey]) {
+        svg.setAttribute('viewBox', ZOOM_VIEWS[viewKey]);
+      }
+      document.querySelectorAll('.zoom-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function toggleGroup(groupId) {
+      const grp = GROUPS.find(g => g.id === groupId);
+      if (grp) {
+        grp.open = !grp.open;
+        renderChecklist();
+      }
+    }
+
+    function toggleItem(id) {
+      const item = ITEMS.find(i => i.id === id);
+      if (!item) return;
+      item.checked = !item.checked;
+      saveState();
+      renderChecklist();
+      syncVisualsAndHud();
+    }
+
+    function removeItem(id) {
+      const idx = ITEMS.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const removed = ITEMS[idx];
+      ITEMS.splice(idx, 1);
+      saveState();
+      renderChecklist();
+      syncVisualsAndHud();
+      showToast('Removed "' + removed.name + '"');
+    }
+
+    function restoreDefaults() {
+      ITEMS = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+      saveState();
+      renderChecklist();
+      syncVisualsAndHud();
+      showToast('Restored default Turbo Vado build list');
+    }
+
+    function parseUrlMetadata(rawUrl) {
+      let retailer = 'Web';
+      let parsedTitle = '';
+      try {
+        const u = new URL(rawUrl);
+        const host = u.hostname.toLowerCase();
+        if (host.includes('oldmanmountain')) retailer = 'OMM';
+        else if (host.includes('rei.com')) retailer = 'REI';
+        else if (host.includes('amazon.')) retailer = 'Amazon';
+        else if (host.includes('thule.com')) retailer = 'Thule';
+        else if (host.includes('knog.com')) retailer = 'Knog';
+        else retailer = host.replace(/^www\./, '').split('.')[0].toUpperCase();
+
+        // Try extracting readable slug from path or query param
+        const qParam = u.searchParams.get('k') || u.searchParams.get('q');
+        if (qParam) {
+          parsedTitle = qParam.replace(/\+/g, ' ');
+        } else {
+          const segments = u.pathname.split('/').filter(Boolean);
+          const candidate = segments.reverse().find(seg => seg.length > 3 && !/^[A-Z0-9]{8,}$/.test(seg) && seg !== 'dp' && seg !== 'products');
+          if (candidate) {
+            parsedTitle = decodeURIComponent(candidate)
+              .replace(/[-_]+/g, ' ')
+              .replace(/\b\w/g, c => c.toUpperCase());
+          }
+        }
+      } catch (e) {
+        // Fallback if malformed URL
+      }
+      return {
+        retailer,
+        title: parsedTitle || 'Custom Bike Accessory'
+      };
+    }
+
+    function handleAddCustomItem(event) {
+      event.preventDefault();
+      const urlInput = document.getElementById('custom-url');
+      const nameInput = document.getElementById('custom-name');
+      const priceInput = document.getElementById('custom-price');
+      const zoneInput = document.getElementById('custom-zone');
+
+      const rawUrl = urlInput.value.trim();
+      if (!rawUrl) return;
+
+      const meta = parseUrlMetadata(rawUrl);
+      const finalName = nameInput.value.trim() || meta.title;
+      const finalPrice = parseFloat(priceInput.value) || 0;
+      const zoneVal = zoneInput.value;
+
+      let groupId = 'group-4';
+      let weightZone = 'front';
+      if (zoneVal === 'front') {
+        groupId = 'group-1';
+        weightZone = 'front';
+      } else if (zoneVal === 'center') {
+        groupId = 'group-2';
+        weightZone = 'center';
+      } else if (zoneVal === 'rear') {
+        groupId = 'group-3';
+        weightZone = 'rear';
+      } else {
+        groupId = 'group-4';
+        weightZone = 'front';
+      }
+
+      const newItem = {
+        id: Date.now(),
+        groupId,
+        name: finalName,
+        retailer: meta.retailer,
+        price: finalPrice,
+        weight: 0.5,
+        zone: weightZone,
+        customMount: zoneVal,
+        checked: true,
+        isCustom: true,
+        url: rawUrl,
+        note: 'Custom added item mounted at ' + zoneInput.options[zoneInput.selectedIndex].text.replace('Mount: ', '') + '.'
+      };
+
+      ITEMS.push(newItem);
+      saveState();
+
+      urlInput.value = '';
+      nameInput.value = '';
+      priceInput.value = '';
+
+      renderChecklist();
+      syncVisualsAndHud();
+      showToast('Added "' + finalName + '" to bike!');
+    }
+
+    function getRetailerPillClass(retailer) {
+      const r = (retailer || '').toLowerCase();
+      if (r === 'omm') return 'pill-omm';
+      if (r === 'rei') return 'pill-rei';
+      if (r === 'amazon') return 'pill-amazon';
+      if (r === 'thule') return 'pill-thule';
+      if (r === 'knog') return 'pill-knog';
+      return 'pill-custom';
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = '';
+
+      GROUPS.forEach(group => {
+        const groupItems = ITEMS.filter(i => i.groupId === group.id);
+        if (groupItems.length === 0) return;
+
+        const checkedInGroup = groupItems.filter(i => i.checked);
+        const groupSubtotal = checkedInGroup.reduce((sum, i) => sum + i.price, 0);
+
+        const section = document.createElement('div');
+        section.className = 'group-section';
+
+        const header = document.createElement('button');
+        header.type = 'button';
+        header.className = 'group-header';
+        header.onclick = () => toggleGroup(group.id);
+        header.innerHTML = `
+          <span class="group-title">${group.title}</span>
+          <span class="group-meta">
+            <span>${checkedInGroup.length}/${groupItems.length}</span>
+            <span>$${groupSubtotal.toFixed(2)}</span>
+            <span>${group.open ? '▾' : '▸'}</span>
+          </span>
+        `;
+
+        const body = document.createElement('div');
+        body.className = 'group-body' + (group.open ? '' : ' collapsed');
+
+        groupItems.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'item-card selectable ' + (item.checked ? 'checked' : 'unchecked');
+
+          card.innerHTML = `
+            <div class="item-top">
+              <button type="button" class="check-btn ${item.checked ? 'active' : ''}" onclick="toggleItem(${item.id})" aria-label="Toggle ${escapeHtml(item.name)}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+
+              <div class="item-content">
+                <div class="item-header-row">
+                  <div class="item-name selectable">
+                    ${item.isCustom ? '<span class="pill pill-custom" style="margin-right:5px;font-size:10px;">CUSTOM</span>' : ''}${escapeHtml(item.name)}
+                  </div>
+                  <div class="item-price selectable">$${item.price.toFixed(2)}</div>
+                </div>
+
+                <div class="item-badges">
+                  <span class="pill ${getRetailerPillClass(item.retailer)}">${escapeHtml(item.retailer)}</span>
+                  <span class="pill pill-weight">${item.weight.toFixed(1)} lbs</span>
+                  ${item.whyBadge ? `<span class="pill pill-why">${escapeHtml(item.whyBadge)}</span>` : ''}
+                </div>
+
+                <p class="item-note selectable">${escapeHtml(item.note)}</p>
+
+                <div class="item-footer">
+                  <div class="item-footer-actions">
+                    <button type="button" class="btn-mini" onclick="copySingleItemText(${item.id})" title="Copy product name and price">
+                      Copy Text
+                    </button>
+                    <button type="button" class="btn-mini danger" onclick="removeItem(${item.id})" title="Remove item from build">
+                      Remove
+                    </button>
+                  </div>
+
+                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="link-retailer">
+                    Open on ${escapeHtml(item.retailer)} ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+
+          body.appendChild(card);
+        });
+
+        section.appendChild(header);
+        section.appendChild(body);
+        container.appendChild(section);
+      });
+    }
+
+    function syncVisualsAndHud() {
+      // 1. Toggle built-in SVG layers
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].forEach(id => {
+        const layer = document.getElementById('layer-item-' + id);
+        if (!layer) return;
+        const item = ITEMS.find(i => i.id === id);
+        if (item && item.checked) {
+          layer.classList.remove('accessory-hidden');
+        } else {
+          layer.classList.add('accessory-hidden');
+        }
+      });
+
+      // 2. Render custom URL items onto SVG schematic
+      const customLayer = document.getElementById('custom-items-svg-layer');
+      customLayer.innerHTML = '';
+      const activeCustom = ITEMS.filter(i => i.isCustom && i.checked);
+      activeCustom.forEach((item, idx) => {
+        let x = 840;
+        let y = 136 - idx * 28;
+        let anchorX = 870;
+        let anchorY = 210;
+
+        if (item.customMount === 'center') {
+          x = 520;
+          y = 128 - idx * 28;
+          anchorX = 585;
+          anchorY = 230;
+        } else if (item.customMount === 'rear') {
+          x = 120;
+          y = 264 + idx * 28;
+          anchorX = 250;
+          anchorY = 264;
+        } else if (item.customMount === 'cockpit') {
+          x = 690;
+          y = 74 - idx * 28;
+          anchorX = 748;
+          anchorY = 148;
+        }
+
+        const labelText = item.name.length > 26 ? item.name.slice(0, 24) + '…' : item.name;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.innerHTML = `
+          <line x1="${x + 70}" y1="${y + 22}" x2="${anchorX}" y2="${anchorY}" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 2" />
+          <rect x="${x}" y="${y}" width="175" height="22" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="${x + 87}" y="${y + 14}" text-anchor="middle" fill="#5b21b6" font-family="monospace" font-size="9" font-weight="800">+ ${escapeHtml(labelText.toUpperCase())}</text>
+        `;
+        customLayer.appendChild(g);
+      });
+
+      // 3. Calculate Sum Total & Weight Distribution
+      const selected = ITEMS.filter(i => i.checked);
+      const totalCost = selected.reduce((sum, i) => sum + i.price, 0);
+      const totalWeight = selected.reduce((sum, i) => sum + i.weight, 0);
+
+      document.getElementById('hud-total-cost').textContent = '$' + totalCost.toFixed(2);
+      document.getElementById('hud-item-count').textContent = selected.length + '/' + ITEMS.length + ' Items';
+      document.getElementById('hud-total-weight').textContent = totalWeight.toFixed(1) + ' lbs';
+
+      const wFront = selected.filter(i => i.zone === 'front').reduce((s, i) => s + i.weight, 0);
+      const wMid = selected.filter(i => i.zone === 'center').reduce((s, i) => s + i.weight, 0);
+      const wRear = selected.filter(i => i.zone === 'rear').reduce((s, i) => s + i.weight, 0);
+
+      document.getElementById('wt-front').textContent = wFront.toFixed(1) + ' lbs';
+      document.getElementById('wt-mid').textContent = wMid.toFixed(1) + ' lbs';
+      document.getElementById('wt-rear').textContent = wRear.toFixed(1) + ' lbs';
+
+      const denom = totalWeight > 0 ? totalWeight : 1;
+      document.getElementById('bar-front').style.width = ((wFront / denom) * 100).toFixed(1) + '%';
+      document.getElementById('bar-mid').style.width = ((wMid / denom) * 100).toFixed(1) + '%';
+      document.getElementById('bar-rear').style.width = ((wRear / denom) * 100).toFixed(1) + '%';
+    }
+
+    // =========================================================================
+    // CLIPBOARD & TOAST HELPERS
+    // =========================================================================
+    function copyToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Fallback ignored
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copySingleItemText(id) {
+      const item = ITEMS.find(i => i.id === id);
+      if (!item) return;
+      const text = item.name + ' — $' + item.price.toFixed(2) + ' (' + item.retailer + ')';
+      copyToClipboard(text);
+      showToast('Copied: ' + item.name);
+    }
+
+    function copyShoppingList() {
+      const selected = ITEMS.filter(i => i.checked);
+      const totalCost = selected.reduce((sum, i) => sum + i.price, 0);
+      const totalWeight = selected.reduce((sum, i) => sum + i.weight, 0);
+
+      const lines = [
+        '2017 Specialized Turbo Vado 5.0 + Thule Yepp 2 Maxi — Build & Shopping List',
+        'Verified Axle: 100x12mm | 121mm Shaft | M12x1.5 Pitch (SET705.R)',
+        '------------------------------------------------------------',
+        ...selected.map(i => `• ${i.name} — $${i.price.toFixed(2)} (${i.retailer})\n  ${i.url}`),
+        '------------------------------------------------------------',
+        `SUM TOTAL: $${totalCost.toFixed(2)} (${selected.length} items · ${totalWeight.toFixed(1)} lbs added gear)`
+      ];
+
+      copyToClipboard(lines.join('\n'));
+      const label = document.getElementById('hud-copy-label');
+      label.textContent = 'Copied!';
+      showToast('Copied ' + selected.length + ' items ($' + totalCost.toFixed(2) + ') to clipboard');
+      setTimeout(() => {
+        label.textContent = 'Copy List';
+      }, 2000);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('visible');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Boot
+    renderChecklist();
+    syncVisualsAndHud();
+  </script>
+</body>
+</html>
