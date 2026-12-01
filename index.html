@@ -242,6 +242,69 @@
       color: #ffffff;
     }
 
+    /* PHONES: total on its own row, stats + buttons on a second row */
+    @media (max-width: 640px) {
+      .hero-hud {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 6px 8px;
+      }
+
+      .total-hero-pill {
+        flex: 1 1 100%;
+        min-width: 0;
+        justify-content: space-between;
+      }
+
+      .hud-right-stack {
+        flex: 1 1 100%;
+        min-width: 0;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .hud-btn-row button {
+        min-height: 34px;
+      }
+    }
+
+    /* SMALL PHONES (iPhone SE / mini): tighten so everything fits */
+    @media (max-width: 400px) {
+      .hud-right-stack,
+      .hud-mini-stats,
+      .hud-btn-row {
+        gap: 4px;
+      }
+
+      .mini-stat {
+        padding: 3px 5px;
+        font-size: 10.5px;
+      }
+
+      .mini-stat span {
+        font-size: 8.5px;
+        margin-right: 2px;
+      }
+
+      .btn-copy-hero {
+        padding: 6px 9px;
+        font-size: 11px;
+      }
+
+      .btn-reset-hero {
+        padding: 6px 7px;
+        font-size: 10.5px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .mini-stat span {
+        display: none;
+      }
+    }
+
     /* =========================================================================
        DECLUTTERED, SPACIOUS BIKE STAGE
        ========================================================================= */
